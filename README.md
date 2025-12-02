@@ -1,73 +1,54 @@
-# Welcome to your Lovable project
+**Partner-Up — Training Partner Finder App**
+Partner-Up is a mobile-first fitness app that helps users find training partners for:
+- Striking (boxing, Muay Thai, kickboxing)
+- Sparring (technical & light)
+- Running / cardio sessions
+- Pad work
+- General fitness & conditioning
 
-## Project info
+Users can browse partners, save favourites, book sessions, sign in, and create their own training profiles.
+Built using Vite, React, TypeScript, Tailwind, and shadcn-ui.
 
-**URL**: https://lovable.dev/projects/677fb2c8-ee67-4140-a82f-8544793007a1
+🚀 Features
+- Mobile-first UI with swipeable partner cards
+- Browse partners with simple bios & UK locations
+- Save / unsave training partners
+- Add your own partner profile
+- Free & paid partners supported (£20–£40/h, £100–£180/day)
+- Built-in sign-in (localStorage based)
+- Booking system for 1-hour or 1-day sessions
+- Booking history + saved partners in Profile
+- UK pricing and formatting
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/677fb2c8-ee67-4140-a82f-8544793007a1) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
+📦 Tech Stack
+- React (TypeScript)
 - Vite
-- TypeScript
-- React
-- shadcn-ui
 - Tailwind CSS
+- shadcn-ui
+- Zustand (user state)
+- React Router
+- LocalStorage for persistent data
 
-## How can I deploy this project?
+🛠 Getting Started
+1. Clone the repository
+git clone <YOUR_REPO_URL>
+cd partner-up
 
-Simply open [Lovable](https://lovable.dev/projects/677fb2c8-ee67-4140-a82f-8544793007a1) and click on Share -> Publish.
+2. Install dependencies
+npm install
 
-## Can I connect a custom domain to my Lovable project?
+3. Start the development server
+npm run dev
 
-Yes, you can!
+Then open the URL in your terminal.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+5. Build for production
+npm run build
+npm run preview
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+✨ How to Work on This Project
+- Using Your Local IDE
+  - Make changes in VS Code or your preferred IDE
+  - Use npm run dev to test
+  - Commit & push normally
+    
