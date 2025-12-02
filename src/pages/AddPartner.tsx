@@ -20,13 +20,15 @@ const AddPartner = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.name || !formData.location || !formData.hourlyRate) {
       toast.error("Please fill in all required fields");
       return;
     }
 
-    toast.success("Profile submitted! We'll review and activate your account soon.");
+    toast.success(
+      "Profile submitted! We'll review and activate your account soon."
+    );
     setTimeout(() => navigate("/"), 2000);
   };
 
@@ -41,14 +43,18 @@ const AddPartner = () => {
           >
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </button>
-          <h1 className="text-3xl font-bold text-foreground">BECOME A PARTNER</h1>
+          <h1 className="text-3xl font-bold text-foreground">
+            BECOME A PARTNER
+          </h1>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="p-6 space-y-6">
         {/* Photo Upload */}
         <div>
-          <label className="block text-sm font-bold text-foreground mb-2">PROFILE PHOTO *</label>
+          <label className="block text-sm font-bold text-foreground mb-2">
+            PROFILE PHOTO *
+          </label>
           <div className="w-full h-48 bg-muted/50 rounded-2xl border-2 border-dashed border-border flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors">
             <Upload className="w-12 h-12 text-muted-foreground mb-2" />
             <p className="text-sm text-muted-foreground">Tap to upload photo</p>
@@ -57,7 +63,9 @@ const AddPartner = () => {
 
         {/* Name */}
         <div>
-          <label className="block text-sm font-bold text-foreground mb-2">YOUR NAME *</label>
+          <label className="block text-sm font-bold text-foreground mb-2">
+            YOUR NAME *
+          </label>
           <Input
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -68,10 +76,14 @@ const AddPartner = () => {
 
         {/* Location */}
         <div>
-          <label className="block text-sm font-bold text-foreground mb-2">LOCATION *</label>
+          <label className="block text-sm font-bold text-foreground mb-2">
+            LOCATION *
+          </label>
           <Input
             value={formData.location}
-            onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, location: e.target.value })
+            }
             placeholder="City, Region (e.g. London, UK)"
             className="h-12 text-base"
           />
@@ -79,7 +91,9 @@ const AddPartner = () => {
 
         {/* Bio */}
         <div>
-          <label className="block text-sm font-bold text-foreground mb-2">BIO</label>
+          <label className="block text-sm font-bold text-foreground mb-2">
+            BIO
+          </label>
           <Textarea
             value={formData.bio}
             onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
@@ -91,13 +105,19 @@ const AddPartner = () => {
         {/* Pricing */}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-bold text-foreground mb-2">HOURLY RATE *</label>
+            <label className="block text-sm font-bold text-foreground mb-2">
+              HOURLY RATE *
+            </label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+                £
+              </span>
               <Input
                 type="number"
                 value={formData.hourlyRate}
-                onChange={(e) => setFormData({ ...formData, hourlyRate: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, hourlyRate: e.target.value })
+                }
                 placeholder="60"
                 className="h-12 text-base pl-7"
               />
@@ -105,13 +125,19 @@ const AddPartner = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-foreground mb-2">DAILY RATE</label>
+            <label className="block text-sm font-bold text-foreground mb-2">
+              DAILY RATE
+            </label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+                £
+              </span>
               <Input
                 type="number"
                 value={formData.dailyRate}
-                onChange={(e) => setFormData({ ...formData, dailyRate: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, dailyRate: e.target.value })
+                }
                 placeholder="360"
                 className="h-12 text-base pl-7"
               />
@@ -121,10 +147,14 @@ const AddPartner = () => {
 
         {/* Availability */}
         <div>
-          <label className="block text-sm font-bold text-foreground mb-2">AVAILABILITY</label>
+          <label className="block text-sm font-bold text-foreground mb-2">
+            AVAILABILITY
+          </label>
           <Input
             value={formData.availability}
-            onChange={(e) => setFormData({ ...formData, availability: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, availability: e.target.value })
+            }
             placeholder="e.g. Mon-Fri, 6am-8pm"
             className="h-12 text-base"
           />
@@ -132,7 +162,9 @@ const AddPartner = () => {
 
         {/* Activities Section */}
         <div>
-          <label className="block text-sm font-bold text-foreground mb-3">ACTIVITIES YOU OFFER</label>
+          <label className="block text-sm font-bold text-foreground mb-3">
+            ACTIVITIES YOU OFFER
+          </label>
           <div className="bg-muted/50 rounded-2xl p-4 border-2 border-border">
             <p className="text-sm text-muted-foreground text-center">
               Activity selection coming soon

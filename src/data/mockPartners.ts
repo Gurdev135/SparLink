@@ -2,6 +2,16 @@ import { Partner } from "@/types/partner";
 import trainer1 from "@/assets/trainer-1.jpg";
 import trainer2 from "@/assets/trainer-2.jpg";
 import trainer3 from "@/assets/trainer-3.jpg";
+import trainer4 from "@/assets/trainer-4.jpg";
+import trainer5 from "@/assets/trainer-5.jpg";
+import trainer6 from "@/assets/trainer-6.jpg";
+import trainer7 from "@/assets/trainer-7.jpg";
+import trainer8 from "@/assets/trainer-8.jpg";
+import trainer9 from "@/assets/trainer-9.jpg";
+import trainer10 from "@/assets/trainer-10.jpg";
+import trainer11 from "@/assets/trainer-11.jpg";
+import trainer12 from "@/assets/trainer-12.jpg";
+import trainer13 from "@/assets/trainer-13.jpg";
 
 export const mockPartners: Partner[] = [
   {

@@ -11,9 +11,9 @@ const trainers = [
     image: trainer1,
     rating: 4.9,
     sessions: 247,
-    rate: 32,
+    rate: 60,
     location: "Shoreditch Boxing Club, London",
-    experience: "1 year boxing; wants a pad partner",
+    experience: "15 years pro experience",
   },
   {
     id: 2,
@@ -22,9 +22,9 @@ const trainers = [
     image: trainer2,
     rating: 5.0,
     sessions: 189,
-    rate: 0,
+    rate: 68,
     location: "Northern Quarter Combat, Manchester",
-    experience: "1 year Muay Thai; happy to train for free",
+    experience: "Former national champion",
   },
   {
     id: 3,
@@ -33,9 +33,9 @@ const trainers = [
     image: trainer3,
     rating: 4.8,
     sessions: 312,
-    rate: 28,
+    rate: 56,
     location: "Merchant City Gym, Glasgow",
-    experience: "1 year basics; looking for a consistent partner",
+    experience: "Olympic trainer certified",
   },
 ];
 
