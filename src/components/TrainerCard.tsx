@@ -67,7 +67,7 @@ const TrainerCard = ({ trainer, delay = 0 }: TrainerCardProps) => {
             <div>
               <p className="text-sm text-muted-foreground">Per Session</p>
               <p className="text-3xl font-bold text-foreground">
-                ${trainer.rate}
+                £{trainer.rate}
                 <span className="text-lg text-muted-foreground">/hr</span>
               </p>
             </div>

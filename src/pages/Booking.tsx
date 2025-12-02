@@ -3,14 +3,16 @@ import { useParams, useNavigate } from "react-router-dom";
 import { mockPartners } from "@/data/mockPartners";
 import BottomNav from "@/components/BottomNav";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Calendar, Clock, DollarSign } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, PoundSterling } from "lucide-react";
 import { toast } from "sonner";
+import { useUser } from "@/lib/useUserStore";
 
 const Booking = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const partner = mockPartners.find((p) => p.id === id);
   const [selectedOption, setSelectedOption] = useState<"hourly" | "daily" | null>(null);
+  const { user, addBooking } = useUser();
 
   if (!partner) {
     return (
@@ -28,7 +30,13 @@ const Booking = () => {
       toast.error("Please select a session type");
       return;
     }
-    
+    if (!user.isSignedIn) {
+      toast.error("Please sign in to confirm bookings");
+      navigate("/sign-in");
+      return;
+    }
+
+    addBooking(partner.id, selectedOption);
     toast.success("Booking confirmed! Check your email for details.");
     setTimeout(() => navigate("/"), 2000);
   };
@@ -82,7 +90,7 @@ const Booking = () => {
                   <h3 className="text-xl font-bold text-foreground">1 Hour Session</h3>
                 </div>
                 <div className="text-right">
-                  <p className="text-3xl font-bold text-foreground">${partner.pricing.hourly}</p>
+                  <p className="text-3xl font-bold text-foreground">£{partner.pricing.hourly}</p>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground text-left">
@@ -105,7 +113,7 @@ const Booking = () => {
                   <h3 className="text-xl font-bold text-foreground">Full Day</h3>
                 </div>
                 <div className="text-right">
-                  <p className="text-3xl font-bold text-foreground">${partner.pricing.daily}</p>
+                  <p className="text-3xl font-bold text-foreground">£{partner.pricing.daily}</p>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground text-left">
@@ -131,7 +139,7 @@ const Booking = () => {
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Partner rate</span>
                 <span className="font-medium text-foreground">
-                  ${selectedOption === "hourly" ? partner.pricing.hourly : partner.pricing.daily}
+                  £{selectedOption === "hourly" ? partner.pricing.hourly : partner.pricing.daily}
                 </span>
               </div>
               
@@ -139,7 +147,7 @@ const Booking = () => {
                 <div className="flex items-center justify-between">
                   <span className="text-lg font-bold text-foreground">Total</span>
                   <div className="flex items-center gap-1">
-                    <DollarSign className="w-5 h-5 text-primary" />
+                    <PoundSterling className="w-5 h-5 text-primary" />
                     <span className="text-3xl font-bold text-primary">
                       {selectedOption === "hourly" ? partner.pricing.hourly : partner.pricing.daily}
                     </span>

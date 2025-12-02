@@ -6,37 +6,37 @@ import trainer3 from "@/assets/trainer-3.jpg";
 const trainers = [
   {
     id: 1,
-    name: "Marcus \"The Hammer\" Rodriguez",
+    name: 'Marcus "The Hammer" Rodriguez',
     specialty: "Boxing & Kickboxing",
     image: trainer1,
     rating: 4.9,
     sessions: 247,
-    rate: 75,
-    location: "Downtown Gym, NYC",
-    experience: "15 years pro experience"
+    rate: 32,
+    location: "Shoreditch Boxing Club, London",
+    experience: "1 year boxing; wants a pad partner",
   },
   {
     id: 2,
-    name: "Sarah \"Iron Fist\" Chen",
+    name: 'Sarah "Iron Fist" Chen',
     specialty: "Muay Thai & MMA",
     image: trainer2,
     rating: 5.0,
     sessions: 189,
-    rate: 85,
-    location: "Elite Combat Center, LA",
-    experience: "Former national champion"
+    rate: 0,
+    location: "Northern Quarter Combat, Manchester",
+    experience: "1 year Muay Thai; happy to train for free",
   },
   {
     id: 3,
-    name: "Jake \"Lightning\" Thompson",
+    name: 'Jake "Lightning" Thompson',
     specialty: "Boxing & Conditioning",
     image: trainer3,
     rating: 4.8,
     sessions: 312,
-    rate: 70,
-    location: "Fitness First, Chicago",
-    experience: "Olympic trainer certified"
-  }
+    rate: 28,
+    location: "Merchant City Gym, Glasgow",
+    experience: "1 year basics; looking for a consistent partner",
+  },
 ];
 
 const TrainerGrid = () => {
@@ -48,14 +48,15 @@ const TrainerGrid = () => {
             FEATURED TRAINERS
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Browse our top-rated training partners and book your first session today
+            Browse our top-rated training partners and book your first session
+            today
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {trainers.map((trainer, index) => (
-            <TrainerCard 
-              key={trainer.id} 
+            <TrainerCard
+              key={trainer.id}
               trainer={trainer}
               delay={index * 0.1}
             />

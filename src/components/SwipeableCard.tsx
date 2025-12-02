@@ -92,13 +92,13 @@ const SwipeableCard = ({ partner, onSwipeLeft, onSwipeRight }: SwipeableCardProp
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-2xl font-bold text-foreground">
-                  ${partner.pricing.hourly}
+                  £{partner.pricing.hourly}
                   <span className="text-sm text-muted-foreground">/hour</span>
                 </p>
               </div>
               <div className="text-right">
                 <p className="text-2xl font-bold text-foreground">
-                  ${partner.pricing.daily}
+                  £{partner.pricing.daily}
                   <span className="text-sm text-muted-foreground">/day</span>
                 </p>
               </div>

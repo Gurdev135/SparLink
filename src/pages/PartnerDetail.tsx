@@ -2,14 +2,18 @@ import { useParams, useNavigate } from "react-router-dom";
 import { mockPartners } from "@/data/mockPartners";
 import BottomNav from "@/components/BottomNav";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, MapPin, Star, Award, Clock } from "lucide-react";
+import { ArrowLeft, MapPin, Star, Award, Clock, Bookmark, BookmarkCheck } from "lucide-react";
 import ActivityTag from "@/components/ActivityTag";
 import { activityIcons } from "@/lib/activityIcons";
+import { useUser } from "@/lib/useUserStore";
+import { toast } from "sonner";
 
 const PartnerDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const partner = mockPartners.find((p) => p.id === id);
+  const { user, toggleSave } = useUser();
+  const isSaved = partner ? user.savedPartnerIds.includes(partner.id) : false;
 
   if (!partner) {
     return (
@@ -110,23 +114,50 @@ const PartnerDetail = () => {
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-muted/50 rounded-2xl p-4 border-2 border-border">
                 <p className="text-sm text-muted-foreground mb-1">1 Hour Session</p>
-                <p className="text-3xl font-bold text-foreground">${partner.pricing.hourly}</p>
+                <p className="text-3xl font-bold text-foreground">£{partner.pricing.hourly}</p>
               </div>
               <div className="bg-muted/50 rounded-2xl p-4 border-2 border-border">
                 <p className="text-sm text-muted-foreground mb-1">Full Day</p>
-                <p className="text-3xl font-bold text-foreground">${partner.pricing.daily}</p>
+                <p className="text-3xl font-bold text-foreground">£{partner.pricing.daily}</p>
               </div>
             </div>
           </div>
 
           {/* Book Button */}
-          <Button
-            onClick={() => navigate(`/booking/${partner.id}`)}
-            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-lg h-14"
-            size="lg"
-          >
-            BOOK NOW
-          </Button>
+          <div className="grid grid-cols-2 gap-3">
+            <Button
+              variant="outline"
+              onClick={() => {
+                if (!user.isSignedIn) {
+                  toast.error("Sign in to save partners");
+                  navigate("/sign-in");
+                  return;
+                }
+                toggleSave(partner.id);
+                toast.success(isSaved ? "Removed from saved" : "Saved to profile");
+              }}
+              className="h-14"
+            >
+              {isSaved ? (
+                <>
+                  <BookmarkCheck className="w-5 h-5 mr-2" />
+                  Saved
+                </>
+              ) : (
+                <>
+                  <Bookmark className="w-5 h-5 mr-2" />
+                  Save
+                </>
+              )}
+            </Button>
+            <Button
+              onClick={() => navigate(`/booking/${partner.id}`)}
+              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-lg h-14"
+              size="lg"
+            >
+              BOOK NOW
+            </Button>
+          </div>
         </div>
       </div>
 

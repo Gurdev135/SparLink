@@ -10,6 +10,8 @@ import Profile from "./pages/Profile";
 import PartnerDetail from "./pages/PartnerDetail";
 import Booking from "./pages/Booking";
 import NotFound from "./pages/NotFound";
+import SignIn from "./pages/SignIn";
+import { UserProvider } from "./lib/useUserStore";
 
 const queryClient = new QueryClient();
 
@@ -18,18 +20,21 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/browse" element={<Browse />} />
-          <Route path="/add-partner" element={<AddPartner />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/partner/:id" element={<PartnerDetail />} />
-          <Route path="/booking/:id" element={<Booking />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <UserProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/browse" element={<Browse />} />
+            <Route path="/add-partner" element={<AddPartner />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/sign-in" element={<SignIn />} />
+            <Route path="/partner/:id" element={<PartnerDetail />} />
+            <Route path="/booking/:id" element={<Booking />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </UserProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

@@ -72,7 +72,7 @@ const AddPartner = () => {
           <Input
             value={formData.location}
             onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-            placeholder="City, State"
+            placeholder="City, Region (e.g. London, UK)"
             className="h-12 text-base"
           />
         </div>
@@ -93,12 +93,12 @@ const AddPartner = () => {
           <div>
             <label className="block text-sm font-bold text-foreground mb-2">HOURLY RATE *</label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
               <Input
                 type="number"
                 value={formData.hourlyRate}
                 onChange={(e) => setFormData({ ...formData, hourlyRate: e.target.value })}
-                placeholder="75"
+                placeholder="60"
                 className="h-12 text-base pl-7"
               />
             </div>
@@ -107,12 +107,12 @@ const AddPartner = () => {
           <div>
             <label className="block text-sm font-bold text-foreground mb-2">DAILY RATE</label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
               <Input
                 type="number"
                 value={formData.dailyRate}
                 onChange={(e) => setFormData({ ...formData, dailyRate: e.target.value })}
-                placeholder="450"
+                placeholder="360"
                 className="h-12 text-base pl-7"
               />
             </div>
